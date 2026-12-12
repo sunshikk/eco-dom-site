@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Кухня-гостиная">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6eef8"/><stop offset="1" stop-color="#fdf6fa"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8dccf"/><stop offset="1" stop-color="#d9c8b6"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff1fb"/><stop offset=".5" stop-color="#f4fbff"/><stop offset="1" stop-color="#cfe8f6"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#wall)"/>
+  <!-- пол -->
+  <rect y="455" width="800" height="145" fill="url(#floor)"/>
+  <g stroke="#cdb9a5" stroke-width="2" opacity=".7"><path d="M0 500h800M0 550h800"/><path d="M120 455v45M330 455v45M560 455v45M230 500v50M450 500v50M680 500v50M90 550v50M380 550v50M610 550v50"/></g>
+  <rect y="448" width="800" height="9" fill="#fff"/>
+  <!-- люстра -->
+  <path d="M400 0v48" stroke="#2b2a28" stroke-width="2"/>
+  <path d="M362 48h76l-14 30h-48z" fill="#ea8cca"/>
+  <ellipse cx="400" cy="84" rx="26" ry="6" fill="#fff3b0" opacity=".9"/>
+  <!-- полки слева -->
+  <rect x="70" y="150" width="220" height="10" rx="3" fill="#61256d"/>
+  <rect x="70" y="230" width="220" height="10" rx="3" fill="#61256d"/>
+  <rect x="90" y="110" width="22" height="40" rx="3" fill="#ea8cca"/><rect x="116" y="118" width="18" height="32" rx="3" fill="#b9a6c4"/><rect x="138" y="104" width="24" height="46" rx="3" fill="#61256d" opacity=".7"/>
+  <circle cx="230" cy="130" r="20" fill="#9cc79a"/><rect x="220" y="135" width="20" height="15" fill="#c48a5d"/>
+  <rect x="100" y="196" width="60" height="34" rx="4" fill="#fff" stroke="#d8cfe0" stroke-width="2"/><rect x="175" y="200" width="30" height="30" rx="15" fill="#ea8cca" opacity=".6"/><rect x="220" y="190" width="40" height="40" rx="4" fill="#b9a6c4"/>
+  <!-- диван -->
+  <rect x="40" y="350" width="270" height="70" rx="20" fill="#b9a6c4"/>
+  <rect x="55" y="315" width="240" height="60" rx="18" fill="#cbb9d6"/>
+  <rect x="40" y="410" width="270" height="22" rx="8" fill="#a993b8"/>
+  <rect x="60" y="432" width="10" height="20" fill="#7a6789"/><rect x="280" y="432" width="10" height="20" fill="#7a6789"/>
+  <rect x="80" y="330" width="50" height="40" rx="10" fill="#ea8cca"/>
+  <!-- кухня: верхние шкафы -->
+  <rect x="390" y="150" width="300" height="90" rx="6" fill="#fff" stroke="#e1d7e6" stroke-width="2"/>
+  <path d="M465 150v90M540 150v90M615 150v90" stroke="#e1d7e6" stroke-width="2"/>
+  <!-- фартук -->
+  <rect x="390" y="240" width="300" height="80" fill="#efe6f2"/>
+  <g stroke="#e0d3e6" stroke-width="1.5"><path d="M390 267h300M390 293h300M430 240v80M470 240v80M510 240v80M550 240v80M590 240v80M630 240v80M670 240v80"/></g>
+  <!-- вытяжка -->
+  <path d="M520 240h70l12 30h-94z" fill="#cfcfd4"/>
+  <!-- столешница и нижние шкафы -->
+  <rect x="380" y="318" width="320" height="16" rx="3" fill="#2b2a28"/>
+  <rect x="390" y="334" width="300" height="114" fill="#61256d"/>
+  <path d="M465 334v114M540 334v114M615 334v114" stroke="#4e1c58" stroke-width="2"/>
+  <g fill="#ea8cca"><rect x="420" y="350" width="20" height="4" rx="2"/><rect x="495" y="350" width="20" height="4" rx="2"/><rect x="570" y="350" width="20" height="4" rx="2"/><rect x="645" y="350" width="20" height="4" rx="2"/></g>
+  <!-- плита и раковина -->
+  <rect x="525" y="312" width="60" height="6" rx="2" fill="#555"/>
+  <circle cx="540" cy="315" r="5" fill="#777"/><circle cx="570" cy="315" r="5" fill="#777"/>
+  <rect x="420" y="312" width="70" height="6" rx="3" fill="#bfc6cc"/>
+  <path d="M455 312v-26h16" stroke="#9aa3aa" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- блеск -->
+  <g fill="#fff"><path d="M650 300l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M450 280l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+  <!-- зеркало / окно справа -->
+  <rect x="720" y="80" width="60" height="180" rx="30" fill="url(#glass)" stroke="#d8cfe0" stroke-width="4"/>
+  <path d="M735 120l25-25M735 150l35-35" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <!-- ковёр -->
+  <ellipse cx="200" cy="510" rx="160" ry="28" fill="#ea8cca" opacity=".35"/>
+  <!-- блеск пола -->
+  <g fill="#fff" opacity=".9"><path d="M300 520l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M620 560l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+</svg>

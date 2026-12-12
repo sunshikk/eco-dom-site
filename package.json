@@ -1,0 +1,16 @@
+{
+  "name": "ecodom-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.js",
+    "serve": "node src/build.js && node dev-server.js",
+    "sofa": "esbuild src/sofa/sofa.js --bundle --format=esm --minify --target=es2019 --legal-comments=none --outfile=src/assets/js/sofa.min.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

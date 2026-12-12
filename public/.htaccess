@@ -1,0 +1,39 @@
+AddDefaultCharset UTF-8
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+Options -Indexes
+
+RewriteEngine On
+
+# HTTPS
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Закрыть журнал заявок
+RewriteRule ^leads/ - [F,L]
+
+# Старые адреса сайта → новые (старый сайт был про Екатеринбург)
+RewriteRule ^uborka_kvartir/?$ /ekb/podderzhivayushchaya-uborka/ [R=301,L]
+RewriteRule ^uborka_domov/?$ /ekb/uborka-domov/ [R=301,L]
+RewriteRule ^generalnaya_uborka/?$ /ekb/generalnaya-uborka/ [R=301,L]
+RewriteRule ^uborka_posle_remonta/?$ /ekb/uborka-posle-remonta/ [R=301,L]
+RewriteRule ^kommercheskiy_klining/?$ /ekb/dlya-biznesa/ [R=301,L]
+RewriteRule ^mite_okon/?$ /ekb/myte-okon/ [R=301,L]
+RewriteRule ^kliningovie_uslugi_cena/?$ /ekb/ceny/ [R=301,L]
+RewriteRule ^kontakti/?$ /ekb/kontakty/ [R=301,L]
+RewriteRule ^(garantii|voprosi)/?$ /ekb/#faq [R=301,L,NE]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>

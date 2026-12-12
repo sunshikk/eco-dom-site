@@ -1,0 +1,33 @@
+// Inline SVG icons (stroke = currentColor)
+const s = (d, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+
+export const icon = {
+  pin: (z) => s('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>', z),
+  arrow: (z) => s('<path d="M5 12h14M13 6l6 6-6 6"/>', z),
+  check: (z) => s('<path d="m5 12.5 4.5 4.5L19 7.5"/>', z),
+  leaf: (z) => s('<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-6 9-7.5"/>', z),
+  heart: (z) => s('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>', z),
+  shield: (z) => s('<path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>', z),
+  sparkle: (z) => s('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>', z),
+  bucket: (z) => s('<path d="M5 8h14l-1.5 12h-11L5 8Z"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="M9 13h6"/>', z),
+  crown: (z) => s('<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/>', z),
+  roller: (z) => s('<rect x="4" y="3" width="14" height="6" rx="1.5"/><path d="M18 6h2v5h-8v3"/><rect x="10.5" y="14" width="3" height="7" rx="1"/>', z),
+  house: (z) => s('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>', z),
+  window: (z) => s('<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>', z),
+  briefcase: (z) => s('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>', z),
+  phone: (z) => s('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>', z),
+  mail: (z) => s('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', z),
+  clock: (z) => s('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', z),
+  headset: (z) => s('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>', z),
+  play: (z) => `<svg width="${z || 20}" height="${z || 20}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>`,
+  chevron: (z) => s('<path d="m6 9 6 6 6-6"/>', z),
+  chevLeft: (z) => s('<path d="m15 6-6 6 6 6"/>', z),
+  chevRight: (z) => s('<path d="m9 6 6 6-6 6"/>', z),
+  close: (z) => s('<path d="M6 6l12 12M18 6 6 18"/>', z),
+  spark: (z) => `<svg width="${z || 24}" height="${z || 24}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10C7.6 10.4 11.4 6.6 12 1Z"/></svg>`,
+  apple: (z) => `<svg width="${z || 20}" height="${z || 20}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>`,
+  gplay: (z) => `<svg width="${z || 20}" height="${z || 20}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.5 12l-9.9 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2Z"/><path fill="#FBBC04" d="m17 8.5-3.5 3.5L17 15.5l3.9-2.2c1.1-.6 1.1-2.2 0-2.8L17 8.5Z"/><path fill="#EA4335" d="M13.5 12 3.6 21.8c.4.3 1 .3 1.5 0L17 15.5 13.5 12Z"/><path fill="#4285F4" d="M13.5 12 17 8.5 5.1 2.2c-.5-.3-1.1-.3-1.5 0L13.5 12Z"/></svg>`,
+  star: (z) => `<svg width="${z || 16}" height="${z || 16}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>`,
+  telegram: (z) => `<svg width="${z || 24}" height="${z || 24}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3 18.3 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.5 13 2 11.6c-1-.3-1-1 .2-1.5L20 3.2c.8-.3 1.6.2 1.4 1.1Z"/></svg>`,
+  max: (z) => `<svg width="${z || 24}" height="${z || 24}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="2"/><path d="M8 15V9l4 4 4-4v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
