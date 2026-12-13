@@ -235,7 +235,7 @@ function hero(city) {
 }
 
 // 3D-диван «до / после» (three.js, src/sofa/sofa.js → assets/js/sofa.min.js, грузится лениво из main.js)
-const sofa3d = () => `<div class="sofa3d js-sofa" data-src="/assets/js/sofa.min.js?v=${ASSET_V}">
+const sofa3d = () => `<div class="sofa3d js-sofa" data-model="/assets/models/sofa.glb" data-src="/assets/js/sofa.min.js?v=${ASSET_V}">
   <img class="sofa3d__poster" src="/assets/img/sofa-poster.webp" width="1200" height="1000" alt="Диван до и после химчистки: слева грязная обивка, справа чистая" fetchpriority="high">
   <canvas class="sofa3d__canvas" role="img" aria-label="3D-модель дивана. Слева — до уборки, справа — после. Перетащите, чтобы повернуть"></canvas>
   <span class="sofa3d__chip sofa3d__chip--before">${icon.spark(18)}До уборки</span>
@@ -771,7 +771,18 @@ function aboutPage(city) {
   });
 }
 
+// BASE_PATH — префикс для хостинга в подпапке (GitHub Pages: /eco-dom-site). Пусто — сайт в корне домена.
+const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
+function withBase(html) {
+  if (!BASE || !/\.html$/.test(arguments[1] || '.html')) return html;
+  return html
+    .replace(/((?:href|src|data-src|data-model|action|poster)=")\/(?!\/)/g, '$1' + BASE + '/')
+    .replace(/url\((['"]?)\/(?!\/)/g, 'url($1' + BASE + '/')
+    .replace("location.replace('/'+c", "location.replace('" + BASE + "/'+c")
+    .replace('<html ', '<html data-base="' + BASE + '" ');
+}
 function write(rel, html) {
+  if (/\.html$/.test(rel)) html = withBase(html);
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);

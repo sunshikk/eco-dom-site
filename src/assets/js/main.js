@@ -173,7 +173,7 @@
     var btn = form.querySelector('[type=submit]');
     btn.disabled = true;
     statusEl.className = 'form__status';
-    fetch('/lead.php', { method: 'POST', body: data })
+    fetch((document.documentElement.getAttribute('data-base') || '') + '/lead.php', { method: 'POST', body: data })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.error || 'fail');
