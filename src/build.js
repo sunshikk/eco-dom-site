@@ -210,7 +210,7 @@ function hero(city) {
   const hasVideo = D.features.heroVideo && hasAsset('video/hero.mp4');
   const play = hasVideo
     ? `<button class="play" type="button" data-open-video><span class="play__btn">${icon.play(22)}</span><span>Как мы работаем<small>1 минута</small></span></button>`
-    : `<a class="play" href="#kak-rabotaem"><span class="play__btn">${icon.play(22)}</span><span>Как мы работаем<small>4 простых шага</small></span></a>`;
+    : `<a class="play" href="/${city.slug}/o-kompanii/#kak-rabotaem"><span class="play__btn">${icon.play(22)}</span><span>Как мы работаем<small>4 простых шага</small></span></a>`;
   return `<section class="hero">
   <div class="container hero__grid">
     <div class="hero__copy">
@@ -511,7 +511,8 @@ function pageHero({ crumbs, title, lead, price, eyebrow, form, image }) {
 
 // ---------- pages ----------
 function cityHome(city) {
-  const body = [hero(city), homeBento(city), cleanSection({ tint: true }), stepsSection(false), moreLinks(city), ctaSection()].join('\n');
+  // Главная — коротко: первый экран, услуги, ссылки на разделы, форма. Подробности живут на своих страницах.
+  const body = [hero(city), servicesGridSection(city, { heading: 'Наши услуги' }), moreLinks(city), ctaSection()].join('\n');
   return page({
     city, body, canonical: `/${city.slug}/`,
     title: `Клининговая компания ${city.in} — уборка квартир и домов | ${C.brand}`,

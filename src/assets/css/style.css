@@ -131,8 +131,10 @@ p { margin: 0; }
 @media (max-width: 1180px) {
   .nav, .header__cta { display: none; }
   .burger { display: block; }
-  .mobile-nav { display: block; position: fixed; inset: var(--header-h) 0 0 0; background: #fff; padding: 20px 24px 40px; transform: translateX(100%); visibility: hidden; transition: transform .25s var(--ease-out), visibility .25s; overflow: auto; z-index: 49; }
+  /* У .header есть backdrop-filter — fixed-потомок считается от шапки, а не от экрана, поэтому высоту задаём явно */
+  .mobile-nav { display: block; position: fixed; top: var(--header-h); left: 0; right: 0; height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h)); background: #fff; padding: 20px 24px 40px; transform: translateX(100%); visibility: hidden; transition: transform .25s var(--ease-out), visibility .25s; overflow: auto; z-index: 49; }
   .mobile-nav.is-open { transform: none; visibility: visible; }
+  body:has(.mobile-nav.is-open) .fab { opacity: 0; visibility: hidden; }
   .mobile-nav a:not(.btn) { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600; }
 }
 @media (max-width: 560px) {

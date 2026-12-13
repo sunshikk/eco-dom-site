@@ -41,10 +41,10 @@
     burger.addEventListener('click', function () {
       var open = mnav.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', open);
-      body.style.overflow = open ? 'hidden' : '';
+      document.documentElement.style.overflow = open ? 'hidden' : '';
     });
     mnav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) { mnav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); body.style.overflow = ''; }
+      if (e.target.closest('a')) { mnav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; }
     });
   }
 
@@ -54,14 +54,14 @@
     if (!m) return;
     lastFocus = document.activeElement;
     m.classList.add('is-open');
-    body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     var f = m.querySelector('input[type=tel], input:not([type=hidden]):not(.form__hp), video, button');
     if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 60);
   }
   function closeModal(m) {
     if (!m || !m.classList.contains('is-open')) return;
     m.classList.remove('is-open');
-    body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     var v = m.querySelector('video'); if (v) v.pause();
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
